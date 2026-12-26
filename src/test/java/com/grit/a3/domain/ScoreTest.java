@@ -1,0 +1,23 @@
+package com.grit.a3.domain;
+
+import static org.assertj.core.api.Assertions.*;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+public class ScoreTest {
+
+	@Test
+	@DisplayName("팀이 득점하면 팀의 점수가 올라간다.")
+	void scoreIncreaseWhenTeamScores() {
+		// given
+		Team team = new Team();
+		team.score = 0;
+
+		// when
+		team.add(2);
+
+		// then
+		assertThat(team.score).isEqualTo(2);
+	}
+}
