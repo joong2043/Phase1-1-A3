@@ -1,6 +1,7 @@
 package com.grit.a3.domain;
 
-import static org.assertj.core.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -26,9 +27,8 @@ public class ScoreTest {
 		// given
 		Team team = new Team();
 
-		// then
-		assertThatThrownBy(() -> {
-			team.addScore(0);
-		}).isInstanceOf(IllegalArgumentException.class);
+		// when & then
+		assertThatThrownBy(() -> team.addScore(0))
+				.isInstanceOf(IllegalArgumentException.class);
 	}
 }
