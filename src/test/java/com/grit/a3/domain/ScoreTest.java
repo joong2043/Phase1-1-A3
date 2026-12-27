@@ -1,6 +1,6 @@
 package com.grit.a3.domain;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.*;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -18,5 +18,17 @@ public class ScoreTest {
 
 		// then
 		assertThat(team.getScore()).isEqualTo(2);
+	}
+
+	@Test
+	@DisplayName("0점을 득점하면 예외가 발생한다.")
+	void throwsExceptionWhenPointsIsZero() {
+		// given
+		Team team = new Team();
+
+		// then
+		assertThatThrownBy(() -> {
+			team.addScore(0);
+		}).isInstanceOf(IllegalArgumentException.class);
 	}
 }
