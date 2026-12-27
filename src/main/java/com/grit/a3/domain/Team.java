@@ -1,9 +1,14 @@
 package com.grit.a3.domain;
 
 public class Team {
-	public int score;
 
-	public void add(int i) {
-		score += i;
+	private int score;
+
+	public void addScore(int points) {
+		score += points;
+	}
+
+	public int getScore() {
+		return score;
 	}
 }

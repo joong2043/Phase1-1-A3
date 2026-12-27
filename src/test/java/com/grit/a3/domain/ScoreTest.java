@@ -1,6 +1,6 @@
 package com.grit.a3.domain;
 
-import static org.assertj.core.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -12,12 +12,11 @@ public class ScoreTest {
 	void scoreIncreaseWhenTeamScores() {
 		// given
 		Team team = new Team();
-		team.score = 0;
 
 		// when
-		team.add(2);
+		team.addScore(2);
 
 		// then
-		assertThat(team.score).isEqualTo(2);
+		assertThat(team.getScore()).isEqualTo(2);
 	}
 }
